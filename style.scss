@@ -27,7 +27,7 @@ body {
     font-family: original;
 }
 
-section{
+section {
     max-width: 1600px;
 }
 
@@ -44,7 +44,7 @@ main {
         font-size: 20px;
     }
 
-    section {
+    section.view1 {
         width: 100%;
         display: flex;
         flex-direction: column;
@@ -78,7 +78,7 @@ main {
                 h1 {
                     font-weight: 300;
                     text-transform: uppercase;
-                    font-size: 2.3rem;
+                    font-size: 2.2rem;
                 }
 
                 p {
@@ -98,19 +98,222 @@ main {
             }
         }
     }
+
+    section.view2 {
+        @include flex-column(2.5rem);
+        width: 100%;
+        padding: 1rem;
+        color: white;
+
+        .top,
+        .bottom {
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+
+            .element {
+                @include flex-column(0.2rem);
+                text-align: center;
+
+                .small {
+                    opacity: 0.3;
+                }
+
+                h2 {
+                    font-size: 3rem;
+                    font-weight: 400;
+                }
+            }
+        }
+    }
+
+    section.view3 {
+        width: 100%;
+        padding: 1rem;
+        @include flex-column(1rem);
+
+
+        .top {
+            width: 100%;
+
+            img {
+                width: 100%;
+                border-radius: 0.7rem;
+            }
+        }
+
+        .bottom {
+            background-color: rgb(43, 43, 43);
+            border-radius: 1rem;
+            padding: 2rem;
+            @include flex-column(3rem);
+            
+            color: rgb(197, 197, 197);
+            gap: 10rem;
+
+            .text {
+                @include flex-column(0.7rem);
+
+                h1 {
+                    font-weight: 300;
+                    text-transform: uppercase;
+                    font-size: 2.2rem;
+                }
+
+                p {
+                    font-family: sans-serif;
+                    line-height: 2rem;
+                    font-size: 1.3rem;
+                    opacity: 0.7;
+                }
+            }
+        }
+    }
+    section.view4 {
+        width: 100%;
+        padding: 1rem;
+        @include flex-column(1rem);
+
+
+        .top {
+            width: 100%;
+
+            img {
+                width: 100%;
+                border-radius: 0.7rem;
+            }
+        }
+
+        .bottom {
+            background-color: rgb(43, 43, 43);
+            border-radius: 1rem;
+            padding: 2rem;
+            @include flex-column(3rem);
+            
+            color: rgb(197, 197, 197);
+            gap: 10rem;
+
+            .text {
+                @include flex-column(0.7rem);
+
+                h1 {
+                    font-weight: 300;
+                    text-transform: uppercase;
+                    font-size: 2.2rem;
+                }
+
+                p {
+                    font-family: sans-serif;
+                    line-height: 2rem;
+                    font-size: 1.3rem;
+                    opacity: 0.7;
+                }
+            }
+        }
+    }
+
 }
 
 @media (min-width:600px) {
     main {
-        section {
+        section.view1 {
+            flex-direction: row;
+            padding: 1rem, 4rem;
+
+            .top,.bottom {
+                width: 50%;
+            }
+
+            .bottom {
+                justify-content: space-between;
+                padding: 3rem;
+
+                .text {
+                    gap: 1.5rem;
+
+                    h1 {
+                        font-size: 3.5rem;
+                    }
+
+                    p {
+                        width: 60%;
+                    }
+                }
+            }
+        }
+
+        section.view2 {
+            flex-direction: row;
+            padding: 1rem, 4rem;
+        }
+
+        section.view3{
+            flex-direction: row-reverse;
+
+            .top,.bottom{
+                width: 50%;
+            }
+
+            .bottom {
+                justify-content: space-between;
+                padding: 3rem;
+
+                .paragraphs{
+                    display: flex;
+                    gap: 2rem;
+
+                    p{
+                        font-size: 1rem;
+                    }
+                }
+
+                .text {
+                     
+                    gap: 1.5rem;
+
+                    h1 {
+                        font-size: 2rem;
+                    }
+
+                    p {
+                        width: 60%;
+                    }
+                }
+            }
+        }
+
+        section.view4{
             flex-direction: row;
 
             .top,.bottom{
                 width: 50%;
             }
 
-            .bottom{
+            .bottom {
                 justify-content: space-between;
+                padding: 3rem;
+
+                .paragraphs{
+                    display: flex;
+                    gap: 2rem;
+
+                    p{
+                        font-size: 1rem;
+                    }
+                }
+
+                .text {
+                     
+                    gap: 1.5rem;
+
+                    h1 {
+                        font-size: 2rem;
+                    }
+
+                    p {
+                        width: 60%;
+                    }
+                }
             }
         }
     }
